@@ -1,21 +1,16 @@
-import { users } from "../store/users.store.js";
+import { User } from "../models/user.model.js";
 
 export const updateUser = (req, res) => {
-  const id = req.params.username;
+  const id = req.params.id;
 
-  const { username, email } = req.body;
+  const { username, email, password } = req.body;
 
-  const user = users.find((user) => user.username === id);
-  if (!user) {
-    res.status(404).json({ message: "User not found" });
-  }
-  user;
-  if (email) {
-    user.email = email;
-  }
-  if (username) {
-    user.username = username;
-  }
+  console.log("username:", username);
+
+  User.update(
+    { name: username, email: email, password: password },
+    { where: { id: id } },
+  );
 
   res.status(200).json({ data: "User was updated" });
 };
